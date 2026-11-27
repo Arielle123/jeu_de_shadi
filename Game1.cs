@@ -176,20 +176,20 @@ namespace JeuDeShadi
 
 
             // CODE FOURNI : remet l'état général de la partie à zéro.
-            for (int y=0;y< TailleGrille; y++) 
+            for (int y = 0; y < TailleGrille; y++)
             {
-                for(int x=0;x< TailleGrille;x++)
+                for (int x = 0; x < TailleGrille; x++)
                 {
                     // Si la somme des indices de mon tableau à 2 dimensions (plateauDeJeu) est paire
-                    if((x + y) % 2 == 0)
+                    if ((x + y) % 2 == 0)
                     {
-                       // for (i = 0; i < 3; i++)
-                       if (y <= 3)
-                       {
+                        // for (i = 0; i < 3; i++)
+                        if (y <= 3)
+                        {
                             plateauDeJeu[x, y] = NOIR;
-                         // Console.WriteLine(NOIR);
+                            // Console.WriteLine(NOIR);
 
-                       }
+                        }
 
                         // for (i = 6; i <= 9; i++)
                         if (y >= 6)
@@ -218,15 +218,15 @@ namespace JeuDeShadi
             // - si couleur vaut BLANC, retourner -1 ;
             // - sinon, retourner +1.
             // Utilisez if / else et return.
-    
-                   if (couleur == BLANC)
-                   {
-                        return -1;
-                   }
-                   else if(couleur==NOIR)
-                   {
+
+            if (couleur == BLANC)
+            {
+                return -1;
+            }
+            else if (couleur == NOIR)
+            {
                 return 1;
-                   }
+            }
             return 0;
         }
 
@@ -263,7 +263,7 @@ namespace JeuDeShadi
 
             return isXTokenOnBoard && isYTokenOnBoard;
 
-            
+
 
         }
 
@@ -298,11 +298,11 @@ namespace JeuDeShadi
             // Lorsqu'une case contient un pion de joueurCourant :
             // - appelez MarquerPionTrouvePourTest(x, y) ;
             // - appelez GenererCoupsPourPion(x, y).
-            for (int y = 0;y < plateauDeJeu.GetLength(0); y++)
+            for (int y = 0; y < plateauDeJeu.GetLength(0); y++)
             {
-                for (int x = 0;x < plateauDeJeu.GetLength(1); x++)
+                for (int x = 0; x < plateauDeJeu.GetLength(1); x++)
                 {
-                    if (plateauDeJeu[x,y] == joueurCourant)
+                    if (plateauDeJeu[x, y] == joueurCourant)
                     {
                         MarquerPionTrouvePourTest(x, y);
                         GenererCoupsPourPion(x, y);
@@ -358,33 +358,52 @@ namespace JeuDeShadi
             // - les coordonnées à calculer ;
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
-           /* for ( x = 0; x< TailleGrille; x++) 
+
+            int xArrivee;
+            int yArrivee;
+            for (x = 0; x < TailleGrille; x++)
             {
-                for (y = 0;y<TailleGrille; y++)
+                for (y = 0; y < TailleGrille; y++)
                 {
-                    if (plateauDeJeu[x,y]!= couleurPion)
+                    if (plateauDeJeu[x, y] == BLANC)
                     {
-                        DirectionAvant(couleurPion);
+                        xArrivee = x + 1;
+                        yArrivee = y - 1;
+                        if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                        {
+                            AjouterDeplacement(x, y, xArrivee, yArrivee);
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == BLANC)
+                    {
+                        xArrivee = x - 1;
+                        yArrivee = y - 1;
+                        if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                        {
+                            AjouterDeplacement(x, y, xArrivee, yArrivee);
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == NOIR)
+                    {
+                        xArrivee = x + 1;
+                        yArrivee = y + 1;
+                        if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                        {
+                            AjouterDeplacement(x, y, xArrivee, yArrivee);
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == NOIR)
+                    {
+                        xArrivee = x - 1;
+                        yArrivee = y + 1;
+                        if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                        {
+                            AjouterDeplacement(x, y, xArrivee, yArrivee);
+                        }
                     }
                 }
-
-            }*/
-            for (x = 0;x< TailleGrille; x++)
-            { 
-               for(y = 0; y< TailleGrille; y++)
-               {
-                    if (plateauDeJeu[x, y]==BLANC)
-                    {
-                        int xArrivé=x+1;
-                        int yArrivé=y-1;
-                        plateauDeJeu[xArrivé,yArrivé] = BLANC;
-                    }
-               }
-
             }
-                DirectionAvant(couleurPion);
-               
-            
+
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
 
@@ -399,6 +418,22 @@ namespace JeuDeShadi
             // Utilisez DansLesLimites(...), EstUnAdversaire(...) et
             // AjouterPrise(...). À vous de construire les calculs, les boucles
             // et les conditions nécessaires.
+            int xMilieu;
+            int yMilieu;
+            for (x = 0; x < TailleGrille; x++)
+            {
+                for (y = 0; y < TailleGrille; y++)
+                {
+                    if (plateauDeJeu[x, y] == BLANC)
+                    {
+                        xMilieu = x + 1;
+                        yMilieu = y;
+                        /*if (DansLesLimites(xMilieu, ymilieu) && plateauDeJeu[xArrivee, yArrivee])
+                        {
+                        }*/
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -1011,7 +1046,7 @@ namespace JeuDeShadi
                 case '.': return new[] { "00000", "00000", "00000", "00000", "00000", "00100", "00100" };
                 case '/': return new[] { "00001", "00010", "00100", "01000", "10000", "00000", "00000" };
                 case ' ': return new[] { "00000", "00000", "00000", "00000", "00000", "00000", "00000" };
-                default:  return new[] { "00000", "00000", "00000", "00000", "00000", "00000", "00000" };
+                default: return new[] { "00000", "00000", "00000", "00000", "00000", "00000", "00000" };
             }
         }
 
