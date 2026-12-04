@@ -427,10 +427,62 @@ namespace JeuDeShadi
                     if (plateauDeJeu[x, y] == BLANC)
                     {
                         xMilieu = x + 1;
-                        yMilieu = y;
-                        /*if (DansLesLimites(xMilieu, ymilieu) && plateauDeJeu[xArrivee, yArrivee])
+                        yMilieu = y - 1;
+                        xArrivee = x + 2;
+                        yArrivee = y - 2;
+                        if (DansLesLimites(xMilieu, yMilieu) && EstUnAdversaire(xMilieu, yMilieu, BLANC))
                         {
-                        }*/
+
+                            if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                            {
+                                AjouterPrise(x, y, xArrivee, yArrivee);
+                            }
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == BLANC)
+                    {
+                        xMilieu = x + 1;
+                        yMilieu = y - 1;
+                        xArrivee = x - 2;
+                        yArrivee = y - 2;
+                        if (DansLesLimites(xMilieu, yMilieu) && EstUnAdversaire(xMilieu, yMilieu, couleurPion))
+                        {
+
+                            if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                            {
+                                AjouterPrise(x, y, xArrivee, yArrivee);
+                            }
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == NOIR)
+                    {
+                        xMilieu = x + 1;
+                        yMilieu = y + 1;
+                        xArrivee = x + 2;
+                        yArrivee = y + 2;
+                        if (DansLesLimites(xMilieu, yMilieu) && EstUnAdversaire(xMilieu, yMilieu, couleurPion))
+                        {
+
+                            if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                            {
+                                AjouterPrise(x, y, xArrivee, yArrivee);
+                            }
+                        }
+                    }
+                    if (plateauDeJeu[x, y] == NOIR)
+                    {
+                        xMilieu = x + 1;
+                        yMilieu = y + 1;
+                        xArrivee = x - 2;
+                        yArrivee = y + 2;
+                        if (DansLesLimites(xMilieu, yMilieu) && EstUnAdversaire(xMilieu, yMilieu, couleurPion))
+                        {
+
+                            if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
+                            {
+                                AjouterPrise(x, y, xArrivee, yArrivee);
+                            }
+                        }
                     }
                 }
             }
@@ -458,7 +510,7 @@ namespace JeuDeShadi
         /// Le coup reçu a déjà été validé : vous n'avez normalement pas besoin
         /// d'appeler DirectionAvant(...) ou DansLesLimites(...) ici.
         /// </summary>
-        void AppliquerCoup(
+       void AppliquerCoup(
             int xDepart,
             int yDepart,
             int xArrivee,
@@ -468,10 +520,31 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Votre méthode doit :
             // - conserver la couleur du pion avant de modifier sa case de départ ;
+            int couleurPion = plateauDeJeu[xDepart, yDepart];
             // - déplacer le pion dans plateauDeJeu ;
+            plateauDeJeu[xArrivee,yArrivee] = couleurPion;
+            plateauDeJeu[xDepart,yDepart] = VIDE;
             // - supprimer le pion adverse si estUnePrise vaut true ;
+            if (estUnePrise)
+            {
+                int xMilieu =xDepart+1;
+                int yMilieu = yDepart+1;
+                plateauDeJeu[xMilieu, yMilieu] = VIDE;
+            }
             // - détecter si le pion vient de gagner ;
+            if(couleurPion==BLANC && yArrivee == 0)
+            {
+                DeclarerVictoire(couleurPion);
+            }
+            else if (couleurPion == NOIR && yArrivee == TailleGrille - 1)
+            {
+                DeclarerVictoire(couleurPion);
+            }
             // - sinon appeler TerminerTour(couleurPion).
+            else
+            {
+                TerminerTour(couleurPion);
+            }
             //
             // À vous de déterminer l'ordre des traitements et les calculs utiles.
         }
