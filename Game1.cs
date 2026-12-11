@@ -183,6 +183,12 @@ namespace JeuDeShadi
                     // Si la somme des indices de mon tableau à 2 dimensions (plateauDeJeu) est paire
                     if ((x + y) % 2 == 0)
                     {
+                        // for (i = 6; i <= 9; i++)
+                        if (y >= 6)
+                        {
+                            plateauDeJeu[x, y] = BLANC;
+                            // Console.WriteLine(BLANC);
+                        }
                         // for (i = 0; i < 3; i++)
                         if (y <= 3)
                         {
@@ -190,14 +196,6 @@ namespace JeuDeShadi
                             // Console.WriteLine(NOIR);
 
                         }
-
-                        // for (i = 6; i <= 9; i++)
-                        if (y >= 6)
-                        {
-                            plateauDeJeu[x, y] = BLANC;
-                            // Console.WriteLine(BLANC);
-                        }
-
                     }
                 }
             }
@@ -258,8 +256,8 @@ namespace JeuDeShadi
             }
             */
 
-            bool isXTokenOnBoard = x >= 0 && x <= 9;
-            bool isYTokenOnBoard = y >= 0 && y <= 9;
+            bool isXTokenOnBoard = x >= 0 && x <= TailleGrille-1;
+            bool isYTokenOnBoard = y >= 0 && y <= TailleGrille-1;
 
             return isXTokenOnBoard && isYTokenOnBoard;
 
@@ -361,10 +359,7 @@ namespace JeuDeShadi
 
             int xArrivee;
             int yArrivee;
-            for (x = 0; x < TailleGrille; x++)
-            {
-                for (y = 0; y < TailleGrille; y++)
-                {
+           
                     if (plateauDeJeu[x, y] == BLANC)
                     {
                         xArrivee = x + 1;
@@ -401,8 +396,6 @@ namespace JeuDeShadi
                             AjouterDeplacement(x, y, xArrivee, yArrivee);
                         }
                     }
-                }
-            }
 
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
@@ -420,10 +413,7 @@ namespace JeuDeShadi
             // et les conditions nécessaires.
             int xMilieu;
             int yMilieu;
-            for (x = 0; x < TailleGrille; x++)
-            {
-                for (y = 0; y < TailleGrille; y++)
-                {
+        
                     if (plateauDeJeu[x, y] == BLANC)
                     {
                         xMilieu = x + 1;
@@ -441,7 +431,7 @@ namespace JeuDeShadi
                     }
                     if (plateauDeJeu[x, y] == BLANC)
                     {
-                        xMilieu = x + 1;
+                        xMilieu = x - 1;
                         yMilieu = y - 1;
                         xArrivee = x - 2;
                         yArrivee = y - 2;
@@ -471,7 +461,7 @@ namespace JeuDeShadi
                     }
                     if (plateauDeJeu[x, y] == NOIR)
                     {
-                        xMilieu = x + 1;
+                        xMilieu = x - 1;
                         yMilieu = y + 1;
                         xArrivee = x - 2;
                         yArrivee = y + 2;
@@ -484,8 +474,6 @@ namespace JeuDeShadi
                             }
                         }
                     }
-                }
-            }
         }
 
         /// <summary>
@@ -523,6 +511,7 @@ namespace JeuDeShadi
             int couleurPion = plateauDeJeu[xDepart, yDepart];
             // - déplacer le pion dans plateauDeJeu ;
             plateauDeJeu[xArrivee,yArrivee] = couleurPion;
+            // vider la case de départ
             plateauDeJeu[xDepart,yDepart] = VIDE;
             // - supprimer le pion adverse si estUnePrise vaut true ;
             if (estUnePrise)
@@ -531,8 +520,26 @@ namespace JeuDeShadi
                 int yMilieu = yDepart+1;
                 plateauDeJeu[xMilieu, yMilieu] = VIDE;
             }
+            if (estUnePrise)
+            {
+                int xMilieu = xDepart + 1;
+                int yMilieu = yDepart - 1;
+                plateauDeJeu[xMilieu, yMilieu] = VIDE;
+            }
+            if (estUnePrise)
+            {
+                int xMilieu = xDepart - 1;
+                int yMilieu = yDepart - 1;
+                plateauDeJeu[xMilieu, yMilieu] = VIDE;
+            }
+            if (estUnePrise)
+            {
+                int xMilieu = xDepart - 1;
+                int yMilieu = yDepart + 1;
+                plateauDeJeu[xMilieu, yMilieu] = VIDE;
+            }
             // - détecter si le pion vient de gagner ;
-            if(couleurPion==BLANC && yArrivee == 0)
+            if (couleurPion==BLANC && yArrivee == 0)
             {
                 DeclarerVictoire(couleurPion);
             }
